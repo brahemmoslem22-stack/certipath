@@ -57,11 +57,11 @@ docker compose up -d
 cd backend
 cp .env.example .env                  # Windows : copy .env.example .env  — puis changez JWT_SECRET
 npm install
-npx prisma migrate dev --name init    # crée les tables
+npx prisma db push                    # crée les tables à partir de prisma/schema.prisma
 npm run db:seed                       # remplit la base : catalogue, questions, ressources, comptes
 npm run dev                           # API sur http://localhost:3000/api
 
-# 3) Lancer le site Angular (dans un deuxième terminal)
+# 3) Lancer le site Angular (dans un deuxième terminal, depuis la racine du projet)
 cd frontend
 npm install
 npm start                             # site sur http://localhost:4200
@@ -75,7 +75,7 @@ Depuis la racine, `npm run installer` installe les deux projets d’un coup.
 
 ```bash
 npm run build                          # compile le site Angular puis l'API
-cd backend && npx prisma migrate deploy
+cd backend && npx prisma db push
 NODE_ENV=production npm start          # site + API sur http://localhost:3000
 ```
 
@@ -99,6 +99,59 @@ Vous pouvez aussi créer votre propre compte depuis « S’inscrire ».
 Créez une base `certipath` dans votre PostgreSQL, puis modifiez `DATABASE_URL` dans `backend/.env` :
 `postgresql://UTILISATEUR:MOT_DE_PASSE@localhost:5432/certipath?schema=public`
 
+### Installation pas à pas sous Windows (sans Docker)
+
+Prérequis : Node.js 20+, Git et PostgreSQL 14+ installé avec **pgAdmin**.
+
+**1. Cloner le projet dans un dossier au chemin court** (par exemple `C:\dev`). Un chemin trop long, comme un dossier sous `AppData`, fait échouer `npm install` (voir « Problèmes fréquents »).
+
+```powershell
+cd C:\dev
+git clone https://github.com/brahemmoslem22-stack/certipath.git
+cd certipath
+npm run installer
+```
+
+**2. Créer l’utilisateur et la base** : dans pgAdmin, clic droit sur le serveur PostgreSQL, puis **Query Tool**. Exécutez les deux commandes **une par une** (F5 après chacune), car `CREATE DATABASE` ne peut pas être lancé avec une autre instruction :
+
+```sql
+CREATE ROLE certipath LOGIN PASSWORD 'certipath' CREATEDB;
+```
+
+```sql
+CREATE DATABASE certipath OWNER certipath;
+```
+
+**3. Configurer l’API** :
+
+```powershell
+cd backend
+copy .env.example .env
+```
+
+Dans `backend\.env`, remplacez `JWT_SECRET` par une chaîne aléatoire d’au moins 32 caractères. Si votre PostgreSQL n’écoute pas sur le port 5432 (par exemple 5433 quand plusieurs versions sont installées), corrigez le port dans `DATABASE_URL`.
+
+**4. Créer les tables et les données de démonstration** (toujours dans `backend`) :
+
+```powershell
+npx prisma db push
+npm run db:seed
+```
+
+**5. Lancer le projet dans deux terminaux** :
+
+```powershell
+# Terminal 1, dans backend
+npm run dev
+```
+
+```powershell
+# Terminal 2, dans frontend
+npm start
+```
+
+Ouvrez **http://localhost:4200**. Les fois suivantes, seule l’étape 5 est nécessaire. Arrêtez chaque serveur avec **Ctrl+C**.
+
 ### Commandes utiles
 
 | Dossier | Commande | Rôle |
@@ -116,6 +169,8 @@ Créez une base `certipath` dans votre PostgreSQL, puis modifiez `DATABASE_URL` 
 
 - **`Can't reach database server`** : PostgreSQL n’est pas démarré, ou `DATABASE_URL` est incorrect.
 - **`JWT_SECRET doit contenir au moins 32 caractères`** : renseignez une chaîne plus longue dans `.env`.
+- **`spawn C:\Windows\system32\cmd.exe ENOENT` pendant `npm install`** (Windows) : le chemin du dossier du projet est trop long. Clonez-le dans un dossier court comme `C:\dev`.
+- **`authentification par mot de passe échouée pour l’utilisateur « postgres »`** : utilisez le Query Tool de pgAdmin, qui garde le mot de passe enregistré, pour créer l’utilisateur et la base (étape 2 ci-dessus).
 - **Port 4200 ou 3000 déjà utilisé** : `npm start -- --port 4300`, ou changez `PORT` dans `.env` (ainsi que `proxy.conf.json`).
 
 ---
