@@ -1,0 +1,84 @@
+// =====================================================================
+// CertiPath — design tokens (charte graphique, objectif 02)
+// Importer dans un composant : @use 'styles/tokens' as *;
+// =====================================================================
+
+// Couleurs principales
+$bleu-nuit: #0f1b2d; // principale : titres, en-tête, fonds sombres
+$turquoise: #3cc8b4; // accent : progression, étapes réussies
+$orange: #f2994a; // action : CTA principal, étape en cours, alertes
+$sarcelle: #0e7c70; // liens et étiquettes sur fond clair
+$sarcelle-fonce: #0a6158; // texte sur fond vert pâle (contraste ≥ 4,5:1)
+$creme: #f6f5f0; // fond principal
+$ardoise: #4a5568; // texte courant
+
+// Couleurs secondaires
+$bleu-nuit-clair: #17283f;
+$bleu-ciel: #8fb8ff;
+$peche: #fce6d2;
+$peche-texte: #8a4b12;
+$vert-pale: #e6f2ef;
+$gris-bordure: #e2e0d8;
+$gris-fond: #f0efe9;
+$gris-texte: #6a7179;
+$texte-clair: #c9d4e3;
+$blanc-casse: #ffffff;
+$rouge: #b42318;
+$rouge-pale: #fdecea;
+
+// Typographies
+$police-titres: 'Space Grotesk', 'Segoe UI', Arial, sans-serif;
+$police-texte: 'DM Sans', 'Segoe UI', Arial, sans-serif;
+$police-code: 'JetBrains Mono', Consolas, monospace;
+
+// Rayons
+$rayon-carte: 14px;
+$rayon-bouton: 8px;
+$rayon-pastille: 999px;
+
+// Ombres
+$ombre-carte:
+  0 1px 2px rgba(15, 27, 45, 0.04),
+  0 4px 16px rgba(15, 27, 45, 0.06);
+$ombre-elevee: 0 12px 32px rgba(15, 27, 45, 0.14);
+
+// Espacements
+$espace-1: 4px;
+$espace-2: 8px;
+$espace-3: 12px;
+$espace-4: 16px;
+$espace-5: 24px;
+$espace-6: 32px;
+$espace-7: 48px;
+$espace-8: 64px;
+
+// Mise en page
+$largeur-max: 1200px;
+$hauteur-entete: 68px;
+
+// Points de rupture (charte : mobile < 600, tablette 600–1024, ordinateur > 1024)
+$bp-mobile: 600px;
+$bp-tablette: 1024px;
+
+@mixin mobile {
+  @media (max-width: #{$bp-mobile - 1px}) {
+    @content;
+  }
+}
+@mixin tablette-et-moins {
+  @media (max-width: #{$bp-tablette}) {
+    @content;
+  }
+}
+@mixin ordinateur {
+  @media (min-width: #{$bp-tablette + 1px}) {
+    @content;
+  }
+}
+
+@mixin focus-visible {
+  &:focus-visible {
+    outline: 3px solid $orange;
+    outline-offset: 2px;
+  }
+}

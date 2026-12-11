@@ -1,0 +1,154 @@
+@use 'styles/tokens' as *;
+
+.entete {
+  display: flex;
+  align-items: center;
+  gap: $espace-4;
+  margin-bottom: $espace-6;
+  h1 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  }
+  p {
+    margin: 0;
+  }
+}
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: $turquoise;
+  color: $bleu-nuit;
+  font-family: $police-titres;
+  font-weight: 700;
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.disposition {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: $espace-6;
+  align-items: start;
+  @include tablette-et-moins {
+    grid-template-columns: 1fr;
+    gap: $espace-4;
+  }
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: calc(#{$hauteur-entete} + #{$espace-4});
+  button {
+    display: flex;
+    align-items: center;
+    gap: $espace-3;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: $rayon-bouton;
+    background: transparent;
+    color: $ardoise;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    &:hover {
+      background: $gris-fond;
+    }
+    &.actif {
+      background: $blanc-casse;
+      color: $bleu-nuit;
+      font-weight: 700;
+      box-shadow: $ombre-carte;
+      border-left: 3px solid $orange;
+    }
+    @include focus-visible;
+  }
+  @include tablette-et-moins {
+    position: static;
+    flex-direction: row;
+    overflow-x: auto;
+    button {
+      width: auto;
+      white-space: nowrap;
+    }
+  }
+}
+
+.contenu {
+  display: flex;
+  flex-direction: column;
+  gap: $espace-5;
+  min-width: 0;
+}
+.contenu .carte {
+  animation: apparition 0.25s ease-out both;
+}
+form {
+  max-width: 520px;
+}
+h2 {
+  font-size: 1.3rem;
+  display: flex;
+  align-items: center;
+  gap: $espace-3;
+}
+.compteur {
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: $gris-fond;
+  color: $ardoise;
+  padding: 2px 10px;
+  border-radius: $rayon-pastille;
+}
+
+.danger {
+  border-color: #f2c4be;
+  h2 {
+    color: $rouge;
+  }
+}
+.actions {
+  display: flex;
+  gap: $espace-2;
+  flex-wrap: wrap;
+}
+
+.badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: $espace-5 $espace-3;
+  margin-top: $espace-3;
+}
+
+.ligne {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $espace-3;
+  padding: $espace-3 0;
+  border-bottom: 1px solid $gris-bordure;
+  color: $bleu-nuit;
+  span {
+    display: flex;
+    flex-direction: column;
+  }
+  small {
+    color: $gris-texte;
+    font-weight: 400;
+  }
+  &:last-child {
+    border-bottom: none;
+  }
+  &:hover {
+    text-decoration: none;
+    background: #fafaf7;
+  }
+}

@@ -1,0 +1,90 @@
+@use 'styles/tokens' as *;
+
+.intro { font-size: 1.1rem; line-height: 1.65; max-width: 820px; }
+
+.valeur {
+  h2 { font-size: 1.25rem; margin-top: $espace-3; }
+  p { margin: 0; }
+}
+.icone-valeur { width: 48px; height: 48px; border-radius: 12px; background: $vert-pale; color: $sarcelle; display: flex; align-items: center; justify-content: center; }
+
+.equipe {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $espace-5;
+  flex-wrap: wrap;
+  margin: $espace-6 0;
+  padding: $espace-6;
+  p { margin: 0; max-width: 460px; }
+  ul { list-style: none; display: flex; gap: $espace-5; flex-wrap: wrap; margin: 0; padding: 0; }
+  li { display: flex; align-items: center; gap: $espace-3; }
+  li > span:last-child { display: flex; flex-direction: column; }
+  strong { color: $creme; }
+  small { color: #8FA3BF; }
+}
+.avatar {
+  width: 44px; height: 44px; border-radius: 50%; background: $turquoise; color: $bleu-nuit;
+  font-family: $police-titres; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  &.alt { background: $orange; }
+}
+
+.disposition {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $espace-6;
+  align-items: start;
+  @include tablette-et-moins { grid-template-columns: 1fr; }
+  h2 { font-size: 1.5rem; }
+}
+
+.faq {
+  display: flex;
+  flex-direction: column;
+  gap: $espace-2;
+  margin-bottom: $espace-4;
+  details {
+    background: $blanc-casse;
+    border: 1px solid $gris-bordure;
+    border-radius: $rayon-carte;
+    padding: 0 $espace-4;
+    &[open] { border-color: $turquoise; summary cp-icone { transform: rotate(180deg); } }
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: $espace-3;
+    padding: $espace-4 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: $police-titres;
+    font-weight: 600;
+    color: $bleu-nuit;
+    &::-webkit-details-marker { display: none; }
+    cp-icone { color: $sarcelle; transition: transform 0.2s ease; }
+    @include focus-visible;
+  }
+  details p { padding-bottom: $espace-4; margin: 0; }
+}
+
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 0 $espace-4; @include mobile { grid-template-columns: 1fr; } }
+.sous-champ { display: flex; justify-content: space-between; gap: $espace-2; }
+.piege { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.succes {
+  text-align: center;
+  padding: $espace-5 0;
+  p { max-width: 380px; margin: 0 auto $espace-4; }
+}
+.coche { width: 60px; height: 60px; border-radius: 50%; background: $turquoise; color: $bleu-nuit; display: inline-flex; align-items: center; justify-content: center; margin-bottom: $espace-3; }
+
+.bandeau-fin {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: $espace-4;
+  flex-wrap: wrap;
+  margin-top: $espace-7;
+  p { margin: 0; font-family: $police-titres; font-size: 1.2rem; font-weight: 600; color: $bleu-nuit; }
+}

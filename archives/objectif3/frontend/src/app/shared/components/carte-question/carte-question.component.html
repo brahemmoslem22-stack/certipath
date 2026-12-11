@@ -1,0 +1,36 @@
+<fieldset class="question" [disabled]="correction() !== null">
+  <legend>
+    <span class="numero">Question {{ numero() }} sur {{ total() }} · {{ question().domaineSujet }}</span>
+    @if (marquee()) { <span class="pastille p-alerte">À revoir</span> }
+    <span class="intitule">{{ question().intitule }}</span>
+  </legend>
+
+  <div class="options">
+    @for (option of question().options; track option.id) {
+      <label class="option" [class]="classeOption(option.id)">
+        <input
+          type="radio"
+          [name]="'question-' + question().id"
+          [value]="option.id"
+          [checked]="reponse() === option.id"
+          (change)="choisir.emit(option.id)"
+        />
+        <span class="texte">{{ option.texte }}</span>
+        @if (correction(); as c) {
+          @if (option.id === c.optionCorrecteId) {
+            <span class="verdict ok"><cp-icone nom="check" [taille]="16" /> Bonne réponse</span>
+          } @else if (option.id === c.optionChoisieId) {
+            <span class="verdict ko"><cp-icone nom="fermer" [taille]="16" /> Votre réponse</span>
+          }
+        }
+      </label>
+    }
+  </div>
+
+  @if (correction(); as c) {
+    <div class="explication" [class.reussie]="c.estCorrecte">
+      <strong>{{ c.estCorrecte ? 'Correct.' : (c.optionChoisieId === null ? 'Sans réponse.' : 'Incorrect.') }}</strong>
+      {{ c.explications }}
+    </div>
+  }
+</fieldset>

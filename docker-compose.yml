@@ -1,0 +1,22 @@
+# Base PostgreSQL locale pour CertiPath : docker compose up -d
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: certipath-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: certipath
+      POSTGRES_PASSWORD: certipath
+      POSTGRES_DB: certipath
+    ports:
+      - "5432:5432"
+    volumes:
+      - certipath-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U certipath"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  certipath-data:

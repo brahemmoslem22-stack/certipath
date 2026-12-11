@@ -1,0 +1,77 @@
+<button
+  type="button"
+  class="btn btn-contour btn-bloc bouton-mobile"
+  (click)="ouvertMobile.set(!ouvertMobile())"
+  [attr.aria-expanded]="ouvertMobile()"
+>
+  <cp-icone nom="filtre" [taille]="18" /> Filtres
+  @if (nbActifs() > 0) {
+    <span class="pastille p-sombre">{{ nbActifs() }}</span>
+  }
+</button>
+
+<aside class="panneau carte" [class.ouvert]="ouvertMobile()" aria-label="Filtres du catalogue">
+  <div class="entete">
+    <h2>Filtres</h2>
+    @if (nbActifs() > 0) {
+      <button type="button" class="lien" (click)="reinitialisation.emit()">Réinitialiser</button>
+    }
+  </div>
+
+  @if (options(); as opts) {
+    <fieldset>
+      <legend>Domaine</legend>
+      @for (d of opts.domaines; track d) {
+        <label class="case">
+          <input type="checkbox" [checked]="estCoche(filtres().domaine, d)" (change)="basculerDomaine(d)" />
+          {{ libellesDomaine[d] }}
+        </label>
+      }
+    </fieldset>
+
+    <fieldset>
+      <legend>Niveau</legend>
+      @for (n of opts.niveaux; track n) {
+        <label class="case">
+          <input type="checkbox" [checked]="estCoche(filtres().niveau, n)" (change)="basculerNiveau(n)" />
+          {{ libellesNiveau[n] }}
+        </label>
+      }
+    </fieldset>
+
+    <fieldset>
+      <legend>Budget maximum</legend>
+      <input
+        class="curseur"
+        type="range"
+        min="0"
+        [max]="budgetMax()"
+        step="50"
+        [value]="budgetCourant()"
+        (change)="changerBudget($event)"
+        aria-label="Budget maximum en dinars"
+      />
+      <p class="valeur-budget">
+        @if (filtres().budgetMax !== null && filtres().budgetMax !== undefined) {
+          Jusqu’à <strong>{{ filtres().budgetMax | number: '1.0-0' : 'fr' }} TND</strong>
+        } @else {
+          Tous les budgets
+        }
+      </p>
+    </fieldset>
+
+    <fieldset>
+      <legend>Éditeur</legend>
+      <div class="liste-editeurs">
+        @for (e of opts.editeurs; track e.id) {
+          <label class="case">
+            <input type="checkbox" [checked]="estCoche(filtres().editeurId, e.id)" (change)="basculerEditeur(e.id)" />
+            {{ e.nom }} <span class="compte">{{ e.nbCertifications }}</span>
+          </label>
+        }
+      </div>
+    </fieldset>
+  } @else {
+    <div class="chargement"></div>
+  }
+</aside>

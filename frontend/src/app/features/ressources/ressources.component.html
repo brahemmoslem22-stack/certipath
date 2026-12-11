@@ -1,0 +1,75 @@
+<div class="conteneur page">
+  <header class="entete-page">
+    <span class="surtitre">Ressources</span>
+    <h1>Se préparer sans se ruiner</h1>
+    <p class="texte-attenue">
+      Cours gratuits, programmes réservés aux étudiants et centres d’examen accessibles depuis la Tunisie.
+    </p>
+  </header>
+
+  <div class="onglets" role="tablist">
+    @for (o of onglets; track o.cle) {
+      <button type="button" role="tab" [attr.aria-selected]="filtre() === o.cle" (click)="choisir(o.cle)">
+        {{ o.libelle }} <span class="compte">{{ compte(o.cle) }}</span>
+      </button>
+    }
+  </div>
+
+  <div class="barre">
+    @if (description()) {
+      <p class="texte-attenue">{{ description() }}</p>
+    } @else {
+      <span></span>
+    }
+    <label class="champ-recherche">
+      <span class="sr-only">Rechercher une ressource</span>
+      <cp-icone nom="recherche" [taille]="18" />
+      <input
+        type="search"
+        class="saisie"
+        placeholder="Rechercher (ex. AWS, Tunis…)"
+        [ngModel]="recherche()"
+        (ngModelChange)="recherche.set($event)"
+      />
+    </label>
+  </div>
+
+  @if (erreur()) {
+    <p class="alerte a-erreur">{{ erreur() }}</p>
+  }
+
+  @if (toutes() === null) {
+    <div class="grille g-3"><cp-squelette type="carte" [nombre]="6" /></div>
+  } @else {
+    <div class="grille g-3 apparition" aria-live="polite">
+      @for (r of visibles(); track r.id) {
+        <article class="carte ressource">
+          <div class="haut">
+            <span class="type" [class]="'t-' + r.type"><cp-icone [nom]="iconeType(r.type)" [taille]="20" /></span>
+            <span class="pastille">{{ libelles[r.type] }}</span>
+          </div>
+          <h2>{{ r.titre }}</h2>
+          <p>{{ r.description }}</p>
+          @if (r.localisationTunisie) {
+            <p class="lieu"><cp-icone nom="epingle" [taille]="16" /> {{ r.localisationTunisie }}</p>
+          }
+          <div class="bas">
+            @if (r.certification) {
+              <a class="pastille p-domaine" [routerLink]="['/certifications', r.certification.id]">{{
+                r.certification.code
+              }}</a>
+            } @else {
+              <span class="pastille p-contour">Toutes certifications</span>
+            }
+            <a class="btn btn-contour btn-petit" [href]="r.url" target="_blank" rel="noopener noreferrer">
+              Ouvrir <cp-icone nom="externe" [taille]="14" />
+              <span class="sr-only">(nouvel onglet)</span>
+            </a>
+          </div>
+        </article>
+      } @empty {
+        <cp-etat-vide titre="Aucune ressource trouvée" message="Essayez un autre mot-clé ou une autre catégorie." />
+      }
+    </div>
+  }
+</div>

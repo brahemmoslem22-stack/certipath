@@ -1,0 +1,120 @@
+<section class="hero">
+  <div class="conteneur hero-grille">
+    <div class="hero-texte">
+      <span class="surtitre">Certifications IT &amp; Télécom</span>
+      <h1>Trouvez votre chemin vers la certification.</h1>
+      <p class="accroche">
+        Répondez à 4 questions : CertiPath construit votre parcours, estime son coût en dinars et vous entraîne jusqu’au
+        jour de l’examen.
+      </p>
+      <div class="cta">
+        <a routerLink="/parcours/nouveau" class="btn btn-principal"
+          >Générer mon parcours <cp-icone nom="fleche-droite" [taille]="18"
+        /></a>
+        <a routerLink="/certifications" class="btn btn-contour-clair">Explorer le catalogue</a>
+      </div>
+      <dl class="chiffres">
+        <div>
+          <dt>{{ total() ?? '…' }}</dt>
+          <dd>certifications</dd>
+        </div>
+        <div>
+          <dt>{{ domaines.length }}</dt>
+          <dd>domaines</dd>
+        </div>
+        <div>
+          <dt>100 %</dt>
+          <dd>gratuit</dd>
+        </div>
+      </dl>
+    </div>
+
+    <div class="exemple" aria-label="Exemple de parcours généré">
+      <div class="exemple-entete">
+        <p>Exemple : parcours Cloud</p>
+        <span class="pastille p-sombre">≈ 11 mois</span>
+      </div>
+      <ul>
+        @for (e of etapesExemple; track e.nom) {
+          <li [class]="e.classe">
+            <span class="puce" aria-hidden="true">
+              @if (e.classe === 'reussie') {
+                <cp-icone nom="check" [taille]="13" [epaisseur]="3.5" />
+              }
+            </span>
+            <span class="nom">{{ e.nom }}</span>
+            <span class="statut">{{ e.statut }}</span>
+          </li>
+        }
+      </ul>
+      <div class="progression" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="conteneur section">
+  <div class="grille g-3">
+    @for (p of piliers; track p.titre) {
+      <article class="carte pilier">
+        <span class="icone-pilier"><cp-icone [nom]="p.icone" [taille]="26" /></span>
+        <h2>{{ p.titre }}</h2>
+        <p>{{ p.texte }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="conteneur section">
+  <div class="titre-section">
+    <h2>Certifications populaires</h2>
+    <a routerLink="/certifications" [queryParams]="{ tri: 'populaire' }">Voir tout le catalogue →</a>
+  </div>
+  @if (populaires(); as liste) {
+    @if (liste.length > 0) {
+      <div class="grille g-4 apparition">
+        @for (c of liste; track c.id) {
+          <cp-carte-certification [certification]="c" />
+        }
+      </div>
+    } @else if (erreur()) {
+      <p class="alerte a-erreur">Le catalogue est momentanément indisponible.</p>
+    }
+  } @else {
+    <div class="grille g-4"><cp-squelette type="carte" [nombre]="4" /></div>
+  }
+</section>
+
+<section class="conteneur section">
+  <h2>Explorer par domaine</h2>
+  <div class="grille g-3 domaines">
+    @for (d of domaines; track d) {
+      <a class="domaine" routerLink="/certifications" [queryParams]="{ domaine: d }">
+        <cp-icone [nom]="iconesDomaine[d]" [taille]="24" />
+        <span>
+          <strong>{{ libellesDomaine[d] }}</strong>
+          <small>{{ descriptionsDomaine[d] }}</small>
+        </span>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="conteneur section">
+  <div class="bandeau">
+    <div>
+      <h2>Prêt à tracer votre parcours ?</h2>
+      <p>
+        Le questionnaire prend moins d’une minute.
+        @if (!auth.estConnecte()) {
+          Créez un compte pour enregistrer votre parcours et passer les examens blancs.
+        }
+      </p>
+    </div>
+    <div class="cta">
+      <a routerLink="/parcours/nouveau" class="btn btn-principal">Commencer</a>
+      @if (!auth.estConnecte()) {
+        <a routerLink="/inscription" class="btn btn-contour-clair">Créer un compte</a>
+      }
+    </div>
+  </div>
+</section>

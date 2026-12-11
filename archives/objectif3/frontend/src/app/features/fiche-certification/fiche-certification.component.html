@@ -1,0 +1,178 @@
+<div class="conteneur page">
+  @if (erreur()) {
+    <div class="etat-vide carte">
+      <h2>{{ erreur() }}</h2>
+      <a routerLink="/certifications" class="btn btn-contour">Retour au catalogue</a>
+    </div>
+  } @else if (certif()) {
+    @let c = certif()!;
+    <nav class="fil-ariane" aria-label="Fil d’Ariane">
+      <a routerLink="/">Accueil</a><span aria-hidden="true">›</span>
+      <a routerLink="/certifications">Catalogue</a><span aria-hidden="true">›</span>
+      <span aria-current="page">{{ c.code }}</span>
+    </nav>
+
+    <div class="disposition">
+      <div class="principal">
+        <header class="entete">
+          <span class="logo-editeur" aria-hidden="true">{{ c.editeur.nom.slice(0, 2) }}</span>
+          <div>
+            <p class="editeur">{{ c.editeur.nom }} · {{ c.code }}</p>
+            <h1>{{ c.nom }}</h1>
+          </div>
+        </header>
+
+        <ul class="infos" aria-label="Informations clés">
+          <li><cp-icone nom="horloge" [taille]="16" /> {{ duree() }} de préparation</li>
+          <li><cp-icone nom="euro" [taille]="16" /> {{ c.coutTND === 0 ? 'Examen gratuit' : '≈ ' + (c.coutTND | number: '1.0-0' : 'fr') + ' TND' }}</li>
+          <li><cp-icone nom="award" [taille]="16" /> Validité : {{ validite() }}</li>
+          <li><cp-icone nom="progression" [taille]="16" /> {{ libellesNiveau[c.niveau] }}</li>
+          <li><span class="pastille p-domaine">{{ libellesDomaine[c.domaine] }}</span></li>
+        </ul>
+
+        <div class="onglets" role="tablist">
+          @for (o of onglets; track o.cle) {
+            <button type="button" role="tab" [attr.aria-selected]="onglet() === o.cle" [attr.id]="'onglet-' + o.cle" [attr.aria-controls]="'panneau-' + o.cle" (click)="onglet.set(o.cle)">
+              {{ o.libelle }}
+              @if (nbPour(o.cle) !== null) { <span class="compte">{{ nbPour(o.cle) }}</span> }
+            </button>
+          }
+        </div>
+
+        <section role="tabpanel" [attr.id]="'panneau-' + onglet()" [attr.aria-labelledby]="'onglet-' + onglet()">
+          @switch (onglet()) {
+            @case ('apercu') {
+              <p class="description">{{ c.description }}</p>
+              @if (c.noteMoyenne !== null) {
+                <p class="note">Difficulté ressentie par les certifiés : <strong>{{ c.noteMoyenne }}/5</strong> ({{ c.avis.length }} avis)</p>
+              }
+              <h2 class="titre-bloc">Position dans un parcours</h2>
+              <div class="chaine">
+                @for (p of c.prerequis; track p.id) {
+                  <a class="maillon" [routerLink]="['/certifications', p.id]">{{ p.code }}</a>
+                  <span class="lien-chaine" aria-hidden="true"></span>
+                } @empty {
+                  <span class="maillon vide">Aucun prérequis</span>
+                  <span class="lien-chaine" aria-hidden="true"></span>
+                }
+                <span class="maillon actuel">{{ c.code }}</span>
+                @for (d of c.debloque; track d.id) {
+                  <span class="lien-chaine" aria-hidden="true"></span>
+                  <a class="maillon" [routerLink]="['/certifications', d.id]">{{ d.code }}</a>
+                }
+              </div>
+            }
+            @case ('prerequis') {
+              <h2 class="titre-bloc">À valider avant</h2>
+              @for (p of c.prerequis; track p.id) {
+                <a class="ligne-certif" [routerLink]="['/certifications', p.id]">
+                  <span><strong>{{ p.nom }}</strong><small>{{ p.editeur.nom }} · {{ libellesNiveau[p.niveau] }}</small></span>
+                  <cp-icone nom="chevron-droite" [taille]="18" />
+                </a>
+              } @empty {
+                <p class="texte-attenue">Aucun prérequis : vous pouvez commencer directement par cette certification.</p>
+              }
+              @if (c.debloque.length > 0) {
+                <h2 class="titre-bloc">Ouvre la voie vers</h2>
+                @for (d of c.debloque; track d.id) {
+                  <a class="ligne-certif" [routerLink]="['/certifications', d.id]">
+                    <span><strong>{{ d.nom }}</strong><small>{{ d.editeur.nom }} · {{ libellesNiveau[d.niveau] }}</small></span>
+                    <cp-icone nom="chevron-droite" [taille]="18" />
+                  </a>
+                }
+              }
+            }
+            @case ('ressources') {
+              @for (r of c.ressources; track r.id) {
+                <a class="ligne-certif" [href]="r.url" target="_blank" rel="noopener noreferrer">
+                  <span>
+                    <strong>{{ r.titre }}</strong>
+                    <small>{{ libellesType[r.type] }} · {{ r.description }}</small>
+                  </span>
+                  <cp-icone nom="externe" [taille]="18" libelle="Ouvre un nouvel onglet" />
+                </a>
+              } @empty {
+                <p class="texte-attenue">Pas encore de ressource dédiée. Consultez les <a routerLink="/ressources">ressources générales</a>.</p>
+              }
+            }
+            @case ('avis') {
+              @for (a of c.avis; track a.id) {
+                <article class="avis">
+                  <header>
+                    <strong>{{ a.auteur }}</strong>
+                    @if (a.ecole) { <span class="texte-attenue">· {{ a.ecole }}</span> }
+                    <span class="pastille p-contour">Difficulté {{ a.note }}/5</span>
+                    <time class="texte-attenue texte-petit">{{ a.dateCreation | date: 'd MMMM y' : '' : 'fr' }}</time>
+                  </header>
+                  <p>{{ a.commentaire }}</p>
+                  @if (a.conseils) { <p class="conseil"><strong>Conseil :</strong> {{ a.conseils }}</p> }
+                </article>
+              } @empty {
+                <p class="texte-attenue">Aucun avis publié pour le moment.</p>
+              }
+
+              <div class="carte form-avis">
+                <h2 class="titre-bloc">Vous l’avez passée ?</h2>
+                @if (!auth.estConnecte()) {
+                  <p><a routerLink="/connexion" [queryParams]="{ retour: '/certifications/' + c.id }">Connectez-vous</a> pour partager votre expérience.</p>
+                } @else if (avisEnvoye()) {
+                  <p class="alerte a-info">Merci ! Votre avis sera publié après validation par un administrateur.</p>
+                } @else {
+                  <form [formGroup]="formAvis" (ngSubmit)="publierAvis()">
+                    <fieldset class="champ notes">
+                      <legend>Difficulté ressentie</legend>
+                      <div class="choix-notes">
+                        @for (n of notes; track n) {
+                          <label [class.choisie]="formAvis.controls.note.value === n">
+                            <input type="radio" formControlName="note" [value]="n" class="sr-only" />{{ n }}
+                          </label>
+                        }
+                      </div>
+                      <span class="aide">1 = facile, 5 = très difficile</span>
+                    </fieldset>
+                    <div class="champ">
+                      <label for="commentaire">Votre retour d’expérience</label>
+                      <textarea id="commentaire" class="saisie" formControlName="commentaire" placeholder="Préparation, déroulement de l’examen, points difficiles…"></textarea>
+                      @if (formAvis.controls.commentaire.touched && formAvis.controls.commentaire.invalid) {
+                        <span class="erreur">Au moins 10 caractères.</span>
+                      }
+                    </div>
+                    <div class="champ">
+                      <label for="conseils">Un conseil pour les suivants (facultatif)</label>
+                      <textarea id="conseils" class="saisie" formControlName="conseils"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-secondaire" [disabled]="envoiAvis()">
+                      {{ envoiAvis() ? 'Envoi…' : 'Publier mon avis' }}
+                    </button>
+                  </form>
+                }
+              </div>
+            }
+          }
+        </section>
+      </div>
+
+      <aside class="lateral">
+        <div class="carte resume">
+          <span class="surtitre">Résumé</span>
+          <p class="prix">{{ c.coutTND === 0 ? 'Gratuit' : '≈ ' + (c.coutTND | number: '1.0-0' : 'fr') + ' TND' }}</p>
+          <p class="texte-petit texte-attenue">Prix indicatif de l’examen, à vérifier auprès de l’éditeur.</p>
+          @if (c.nbQuestions > 0) {
+            <a class="btn btn-principal btn-bloc" [routerLink]="['/examens', c.id]">Passer un examen blanc</a>
+            <p class="texte-petit texte-attenue centre">{{ c.nbQuestions }} questions disponibles</p>
+          } @else {
+            <button type="button" class="btn btn-bloc" disabled>Examen blanc bientôt disponible</button>
+          }
+          <a class="btn btn-contour btn-bloc" routerLink="/parcours/nouveau" [queryParams]="{ domaine: c.domaine }">Générer un parcours {{ libellesDomaine[c.domaine] }}</a>
+          @if (c.editeur.siteWeb) {
+            <a class="lien-officiel" [href]="c.editeur.siteWeb" target="_blank" rel="noopener noreferrer">
+              Site officiel {{ c.editeur.nom }} <cp-icone nom="externe" [taille]="14" />
+            </a>
+          }
+        </div>
+      </aside>
+    </div>
+  } @else {
+    <div class="chargement"></div>
+  }
+</div>

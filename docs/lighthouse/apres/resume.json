@@ -1,0 +1,219 @@
+{
+  "accueil-mobile": {
+    "performance": 89,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "2.3 s",
+    "LCP": "2.9 s",
+    "TBT": "130 ms",
+    "CLS": "0.097",
+    "poids": "Total size was 254 KiB",
+    "echecs": [
+      "first-contentful-paint",
+      "largest-contentful-paint",
+      "max-potential-fid",
+      "largest-contentful-paint-element",
+      "render-blocking-resources",
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "accueil-desktop": {
+    "performance": 100,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "0.6 s",
+    "LCP": "0.7 s",
+    "TBT": "0 ms",
+    "CLS": "0",
+    "poids": "Total size was 254 KiB",
+    "echecs": [
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "catalogue-mobile": {
+    "performance": 91,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "2.3 s",
+    "LCP": "3.0 s",
+    "TBT": "110 ms",
+    "CLS": "0",
+    "poids": "Total size was 266 KiB",
+    "echecs": [
+      "first-contentful-paint",
+      "largest-contentful-paint",
+      "max-potential-fid",
+      "largest-contentful-paint-element",
+      "render-blocking-resources",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "catalogue-desktop": {
+    "performance": 100,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "0.5 s",
+    "LCP": "0.7 s",
+    "TBT": "0 ms",
+    "CLS": "0",
+    "poids": "Total size was 266 KiB",
+    "echecs": [
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "fiche-mobile": {
+    "performance": 91,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "2.2 s",
+    "LCP": "3.0 s",
+    "TBT": "150 ms",
+    "CLS": "0",
+    "poids": "Total size was 277 KiB",
+    "echecs": [
+      "first-contentful-paint",
+      "largest-contentful-paint",
+      "max-potential-fid",
+      "largest-contentful-paint-element",
+      "render-blocking-resources",
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "fiche-desktop": {
+    "performance": 100,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "0.6 s",
+    "LCP": "0.7 s",
+    "TBT": "0 ms",
+    "CLS": "0",
+    "poids": "Total size was 277 KiB",
+    "echecs": [
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "ressources-mobile": {
+    "performance": 92,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "2.1 s",
+    "LCP": "3.0 s",
+    "TBT": "80 ms",
+    "CLS": "0",
+    "poids": "Total size was 249 KiB",
+    "echecs": [
+      "first-contentful-paint",
+      "largest-contentful-paint",
+      "largest-contentful-paint-element",
+      "render-blocking-resources",
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "ressources-desktop": {
+    "performance": 100,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "0.5 s",
+    "LCP": "0.7 s",
+    "TBT": "0 ms",
+    "CLS": "0",
+    "poids": "Total size was 264 KiB",
+    "echecs": [
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "apropos-mobile": {
+    "performance": 92,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "2.3 s",
+    "LCP": "3.0 s",
+    "TBT": "50 ms",
+    "CLS": "0",
+    "poids": "Total size was 269 KiB",
+    "echecs": [
+      "first-contentful-paint",
+      "largest-contentful-paint",
+      "largest-contentful-paint-element",
+      "render-blocking-resources",
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "apropos-desktop": {
+    "performance": 100,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "0.6 s",
+    "LCP": "0.7 s",
+    "TBT": "0 ms",
+    "CLS": "0",
+    "poids": "Total size was 269 KiB",
+    "echecs": [
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "connexion-mobile": {
+    "performance": 92,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "2.2 s",
+    "LCP": "3.0 s",
+    "TBT": "60 ms",
+    "CLS": "0",
+    "poids": "Total size was 266 KiB",
+    "echecs": [
+      "first-contentful-paint",
+      "largest-contentful-paint",
+      "largest-contentful-paint-element",
+      "render-blocking-resources",
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  },
+  "connexion-desktop": {
+    "performance": 100,
+    "accessibilite": 100,
+    "bonnesPratiques": 100,
+    "seo": 100,
+    "FCP": "0.6 s",
+    "LCP": "0.7 s",
+    "TBT": "0 ms",
+    "CLS": "0",
+    "poids": "Total size was 266 KiB",
+    "echecs": [
+      "unused-javascript",
+      "network-dependency-tree-insight",
+      "render-blocking-insight"
+    ]
+  }
+}

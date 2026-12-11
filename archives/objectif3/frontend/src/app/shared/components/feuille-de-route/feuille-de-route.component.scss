@@ -1,0 +1,81 @@
+@use 'styles/tokens' as *;
+
+.frise {
+  --taille-noeud: 34px;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes, 4), minmax(150px, 1fr));
+  gap: $espace-4;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  padding-bottom: $espace-2;
+
+  // Tracé en pointillés, puis portion parcourue en trait plein
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--taille-noeud) / 2 - 2px);
+    left: 40px;
+    height: 0;
+  }
+  &::before { right: 40px; border-top: 4px dotted #8A94A3; }
+  &::after { width: calc((100% - 80px) * var(--avancement, 0)); border-top: 5px solid $turquoise; }
+}
+
+.etape { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: $espace-3; }
+
+.noeud {
+  width: var(--taille-noeud);
+  height: var(--taille-noeud);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: $police-titres;
+  font-weight: 700;
+  font-size: 0.9rem;
+  background: $creme;
+  border: 3px dashed #8A94A3;
+  color: $gris-texte;
+}
+.statut-REUSSIE .noeud { background: $turquoise; border: none; color: $bleu-nuit; }
+.statut-EN_PREPARATION .noeud { background: $blanc-casse; border: 5px solid $orange; color: $bleu-nuit; }
+
+.carte-etape {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: $espace-2;
+  background: $blanc-casse;
+  border: 1px solid $gris-bordure;
+  border-radius: $rayon-carte;
+  padding: $espace-4;
+  h3 { font-size: 1rem; margin: 0; a { color: $bleu-nuit; } }
+  .meta { font-size: 0.85rem; color: $ardoise; margin: 0; }
+}
+.statut-EN_PREPARATION .carte-etape { border: 2px solid $orange; box-shadow: 0 8px 20px rgba(242, 153, 74, 0.2); }
+.statut-A_VENIR .carte-etape { background: #FCFCFA; }
+
+.barre {
+  height: 7px;
+  background: $gris-fond;
+  border-radius: 4px;
+  overflow: hidden;
+  span { display: block; height: 100%; background: $orange; border-radius: 4px; transition: width 0.6s ease; }
+}
+.pret { font-size: 0.85rem; margin: 0; }
+
+.actions { display: flex; flex-wrap: wrap; gap: $espace-2; margin-top: auto; padding-top: $espace-2; }
+
+@include mobile {
+  .frise {
+    grid-template-columns: 1fr;
+    &::before { top: 16px; bottom: 16px; left: 15px; right: auto; height: auto; border-top: none; border-left: 4px dotted #8A94A3; }
+    &::after { display: none; }
+  }
+  .etape { flex-direction: row; align-items: flex-start; }
+}

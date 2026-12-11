@@ -1,0 +1,41 @@
+@use 'styles/tokens' as *;
+
+:host { display: block; height: 100%; }
+
+.carte-certif {
+  display: flex;
+  flex-direction: column;
+  gap: $espace-2;
+  height: 100%;
+  padding: $espace-4 $espace-5;
+  background: $blanc-casse;
+  border: 1px solid $gris-bordure;
+  border-radius: $rayon-carte;
+  box-shadow: $ombre-carte;
+  color: $ardoise;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  @include focus-visible;
+  &:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+    box-shadow: $ombre-elevee;
+    border-color: $turquoise;
+  }
+}
+
+.haut { display: flex; justify-content: space-between; align-items: center; gap: $espace-2; }
+.editeur { font-size: 0.85rem; color: $gris-texte; font-weight: 500; }
+
+h3 { font-size: 1.05rem; margin: $espace-1 0 0; }
+.meta { font-size: 0.85rem; color: $gris-texte; margin: 0; }
+
+.bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding-top: $espace-2;
+}
+.prix { font-family: $police-titres; font-weight: 700; color: $bleu-nuit; }
+.gratuit { color: $sarcelle; }
+.info { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; color: $gris-texte; }

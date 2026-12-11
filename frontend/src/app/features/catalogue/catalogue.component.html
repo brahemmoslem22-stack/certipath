@@ -1,0 +1,109 @@
+<div class="conteneur page">
+  <header class="entete-page entete-catalogue">
+    <div>
+      <span class="surtitre">Catalogue</span>
+      <h1>Les certifications IT &amp; Télécom</h1>
+      <p class="texte-attenue">Comparez les coûts en dinars, les niveaux et les durées de préparation.</p>
+    </div>
+  </header>
+
+  <div class="disposition">
+    <cp-panneau-filtres
+      [options]="options()"
+      [filtres]="filtres()"
+      (changement)="appliquer($event)"
+      (reinitialisation)="reinitialiser()"
+    />
+
+    <section aria-live="polite" aria-labelledby="titre-resultats">
+      <h2 id="titre-resultats" class="sr-only">Résultats</h2>
+      <div class="barre-outils">
+        <label class="champ-recherche">
+          <span class="sr-only">Filtrer par nom</span>
+          <cp-icone nom="recherche" [taille]="18" />
+          <input
+            type="search"
+            class="saisie"
+            placeholder="Filtrer par nom, code ou éditeur…"
+            [(ngModel)]="recherche"
+            (ngModelChange)="saisirRecherche($event)"
+          />
+        </label>
+        <label class="tri">
+          <span>Trier par</span>
+          <select class="saisie" [value]="filtres().tri" (change)="changerTri($event)">
+            @for (t of tris; track t) {
+              <option [value]="t" [selected]="filtres().tri === t">{{ libellesTri[t] }}</option>
+            }
+          </select>
+        </label>
+      </div>
+
+      @if (erreur()) {
+        <p class="alerte a-erreur">{{ erreur() }}</p>
+      }
+
+      @if (chargement() && !resultat()) {
+        <div class="grille g-3"><cp-squelette type="carte" [nombre]="6" /></div>
+      } @else if (resultat()) {
+        @let r = resultat()!;
+        <p class="compte">
+          <strong>{{ r.total }}</strong> certification{{ r.total > 1 ? 's' : '' }}
+          @if (filtres().q) {
+            pour « {{ filtres().q }} »
+          }
+        </p>
+
+        @if (r.items.length === 0) {
+          <cp-etat-vide
+            titre="Aucune certification ne correspond"
+            message="Essayez d’élargir le budget ou de retirer un filtre."
+          >
+            <button type="button" class="btn btn-contour" (click)="reinitialiser()">Réinitialiser les filtres</button>
+          </cp-etat-vide>
+        } @else {
+          <div class="grille g-3 apparition" [class.attenue]="chargement()">
+            @for (c of r.items; track c.id) {
+              <cp-carte-certification [certification]="c" />
+            }
+          </div>
+
+          @if (r.pages > 1) {
+            <nav class="pagination" aria-label="Pagination">
+              <button
+                type="button"
+                class="btn btn-contour btn-petit"
+                [disabled]="r.page <= 1"
+                (click)="allerPage(r.page - 1)"
+                aria-label="Page précédente"
+              >
+                <cp-icone nom="chevron-gauche" [taille]="16" />
+              </button>
+              @for (p of pages(r.pages); track p) {
+                <button
+                  type="button"
+                  class="btn btn-petit"
+                  [class.btn-secondaire]="p === r.page"
+                  [class.btn-contour]="p !== r.page"
+                  [attr.aria-current]="p === r.page ? 'page' : null"
+                  (click)="allerPage(p)"
+                >
+                  {{ p }}
+                </button>
+              }
+              <button
+                type="button"
+                class="btn btn-contour btn-petit"
+                [disabled]="r.page >= r.pages"
+                (click)="allerPage(r.page + 1)"
+                aria-label="Page suivante"
+              >
+                <cp-icone nom="chevron-droite" [taille]="16" />
+              </button>
+            </nav>
+          }
+        }
+      }
+    </section>
+  </div>
+</div>

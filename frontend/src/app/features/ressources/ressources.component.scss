@@ -1,0 +1,96 @@
+@use 'styles/tokens' as *;
+
+.compte {
+  margin-left: 4px;
+  font-size: 0.8rem;
+  background: $gris-fond;
+  border-radius: 10px;
+  padding: 1px 7px;
+  color: $ardoise;
+}
+
+.barre {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $espace-4;
+  margin-bottom: $espace-5;
+  p {
+    margin: 0;
+  }
+  @include mobile {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+.champ-recherche {
+  position: relative;
+  width: 320px;
+  @include mobile {
+    width: 100%;
+  }
+  cp-icone {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: $gris-texte;
+  }
+  .saisie {
+    padding-left: 42px;
+  }
+}
+
+.ressource {
+  display: flex;
+  flex-direction: column;
+  gap: $espace-2;
+  h2 {
+    font-size: 1.1rem;
+    margin: $espace-2 0 0;
+  }
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+  }
+}
+.haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.type {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  &.t-COURS_GRATUIT {
+    background: $vert-pale;
+    color: $sarcelle;
+  }
+  &.t-PROGRAMME_ETUDIANT {
+    background: $peche;
+    color: $peche-texte;
+  }
+  &.t-CENTRE_EXAMEN {
+    background: #e8f0ff;
+    color: #2d4f8f;
+  }
+}
+.lieu {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  color: $bleu-nuit;
+  font-size: 0.9rem;
+}
+.bas {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $espace-2;
+  margin-top: auto;
+  padding-top: $espace-3;
+}

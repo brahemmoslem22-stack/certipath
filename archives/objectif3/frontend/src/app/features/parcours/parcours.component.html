@@ -1,0 +1,92 @@
+<div class="conteneur page">
+  @if (erreur()) {
+    <div class="etat-vide carte">
+      <h2>{{ erreur() }}</h2>
+      <a routerLink="/tableau-de-bord" class="btn btn-contour">Retour au tableau de bord</a>
+    </div>
+  } @else if (parcours()) {
+    @let p = parcours()!;
+    <nav class="fil-ariane" aria-label="Fil d’Ariane">
+      <a routerLink="/tableau-de-bord">Tableau de bord</a><span aria-hidden="true">›</span>
+      <span aria-current="page">Mon parcours</span>
+    </nav>
+
+    <div class="disposition">
+      <div>
+        <header class="entete-page">
+          <h1>Parcours {{ libellesDomaine[p.domaine] }}</h1>
+          <p class="texte-attenue">Créé le {{ p.dateCreation | date: 'd MMMM y' : '' : 'fr' }} · niveau de départ : {{ libellesNiveau[p.niveauInitial] }}</p>
+          <div class="resume">
+            <span class="pastille p-contour"><strong>{{ nbReussies() }}/{{ p.etapes.length }}</strong>&nbsp;validées</span>
+            <span class="pastille p-contour">≈&nbsp;<strong>{{ formatMois(p.dureeTotaleMois) }} mois</strong></span>
+            <span class="pastille p-contour"><strong>{{ p.heuresSemaine }} h</strong>&nbsp;par semaine</span>
+            <span class="pastille p-alerte">Coût total ≈&nbsp;<strong>{{ p.coutTotalTND | number: '1.0-0' : 'fr' }} TND</strong></span>
+          </div>
+        </header>
+
+        <cp-feuille-de-route
+          [etapes]="etapesAffichees()"
+          [interactif]="true"
+          [etapeOccupee]="etapeOccupee()"
+          (marquerReussie)="changerStatut($event, 'REUSSIE')"
+          (annulerReussite)="changerStatut($event, 'A_VENIR')"
+        />
+        <p class="texte-attenue texte-petit">Ordre calculé à partir des prérequis. Cliquez sur « J’ai réussi » après avoir obtenu une certification.</p>
+      </div>
+
+      <aside class="lateral">
+        @if (termine()) {
+          <div class="carte sombre fin">
+            <cp-icone nom="trophy" [taille]="40" />
+            <h2>Parcours terminé !</h2>
+            <p>Toutes vos certifications sont validées. Pensez à leur renouvellement depuis le tableau de bord.</p>
+            <a routerLink="/parcours/nouveau" class="btn btn-principal">Viser le niveau suivant</a>
+          </div>
+        } @else if (etapeEnCours()) {
+    @let e = etapeEnCours()!;
+          <div class="carte sombre prochaine">
+            <span class="surtitre">Prochaine étape</span>
+            <cp-jauge-preparation [valeur]="e.scorePreparation" [taille]="130" [sombre]="true" />
+            <p class="centre">de préparation pour <strong>{{ e.certification.nom }}</strong></p>
+            @if ((e.certification._count?.questions ?? 0) > 0) {
+              <a class="btn btn-principal btn-bloc" [routerLink]="['/examens', e.certificationId]">Passer un examen blanc</a>
+            } @else {
+              <a class="btn btn-contour-clair btn-bloc" [routerLink]="['/certifications', e.certificationId]">Voir la fiche</a>
+            }
+          </div>
+
+          <div class="carte">
+            <h2 class="titre-bloc">Ressources pour cette étape</h2>
+            @for (r of e.certification.ressources ?? []; track r.id) {
+              <a class="ressource" [href]="r.url" target="_blank" rel="noopener noreferrer">
+                <span><strong>{{ r.titre }}</strong><small>{{ libellesType[r.type] }}</small></span>
+                <cp-icone nom="externe" [taille]="16" />
+              </a>
+            } @empty {
+              <p class="texte-attenue texte-petit">Voir les <a routerLink="/ressources">ressources générales</a>.</p>
+            }
+          </div>
+        }
+
+        <div class="actions-parcours">
+          <a routerLink="/parcours/nouveau" class="btn btn-contour btn-bloc">Générer un autre parcours</a>
+          @if (!confirmationSuppression()) {
+            <button type="button" class="btn btn-fantome btn-bloc" (click)="confirmationSuppression.set(true)">
+              <cp-icone nom="corbeille" [taille]="16" /> Supprimer ce parcours
+            </button>
+          } @else {
+            <div class="confirmation" role="alert">
+              <p>Supprimer définitivement ce parcours ?</p>
+              <div>
+                <button type="button" class="btn btn-danger btn-petit" (click)="supprimer()">Supprimer</button>
+                <button type="button" class="btn btn-fantome btn-petit" (click)="confirmationSuppression.set(false)">Annuler</button>
+              </div>
+            </div>
+          }
+        </div>
+      </aside>
+    </div>
+  } @else {
+    <div class="chargement"></div>
+  }
+</div>

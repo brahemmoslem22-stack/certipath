@@ -1,0 +1,101 @@
+@use 'styles/tokens' as *;
+
+.entete-admin {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $espace-3;
+  flex-wrap: wrap;
+  margin-bottom: $espace-5;
+  h1 {
+    font-size: 1.8rem;
+    margin: 0;
+  }
+}
+.outils {
+  display: flex;
+  gap: $espace-2;
+  flex-wrap: wrap;
+  align-items: center;
+  .saisie {
+    width: auto;
+    min-width: 220px;
+  }
+}
+
+.formulaire-admin {
+  margin-bottom: $espace-5;
+  h2 {
+    font-size: 1.2rem;
+  }
+  .grille-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 $espace-4;
+    @include tablette-et-moins {
+      grid-template-columns: 1fr 1fr;
+    }
+    @include mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+  .pleine {
+    grid-column: 1 / -1;
+  }
+  .actions {
+    display: flex;
+    gap: $espace-2;
+    margin-top: $espace-2;
+  }
+}
+
+.actions-ligne {
+  display: flex;
+  gap: 4px;
+  white-space: nowrap;
+}
+.btn-icone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: $rayon-bouton;
+  border: 1px solid $gris-bordure;
+  background: $blanc-casse;
+  color: $ardoise;
+  cursor: pointer;
+  &:hover {
+    border-color: $sarcelle;
+    color: $sarcelle;
+  }
+  &.danger:hover {
+    border-color: $rouge;
+    color: $rouge;
+  }
+  @include focus-visible;
+}
+.multi {
+  max-height: 180px;
+  overflow-y: auto;
+  border: 1.5px solid $gris-bordure;
+  border-radius: $rayon-bouton;
+  padding: $espace-2 $espace-3;
+  background: $blanc-casse;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px $espace-3;
+  font-size: 0.9rem;
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+.petit {
+  font-size: 0.85rem;
+  color: $gris-texte;
+}
+.vide {
+  text-align: center;
+  color: $gris-texte;
+  padding: $espace-5;
+}

@@ -1,0 +1,73 @@
+@use 'styles/tokens' as *;
+
+.question { border: none; margin: 0; padding: 0; min-width: 0; }
+
+legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $espace-2;
+  padding: 0;
+  margin-bottom: $espace-4;
+  width: 100%;
+}
+.numero {
+  font-family: $police-titres;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $sarcelle;
+}
+.intitule {
+  flex-basis: 100%;
+  font-family: $police-titres;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: $bleu-nuit;
+  line-height: 1.35;
+}
+
+.options { display: flex; flex-direction: column; gap: $espace-3; }
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: $espace-3;
+  padding: $espace-3 $espace-4;
+  min-height: 52px;
+  border: 1.5px solid $gris-bordure;
+  border-radius: $rayon-bouton;
+  background: $blanc-casse;
+  cursor: pointer;
+  transition: border-color 0.12s ease, background 0.12s ease;
+  input { width: 18px; height: 18px; accent-color: $bleu-nuit; flex-shrink: 0; }
+  .texte { flex: 1; color: $bleu-nuit; }
+  &:hover { border-color: #B8B5AA; }
+  &:focus-within { box-shadow: 0 0 0 3px rgba(242, 153, 74, 0.4); }
+  &.choisie { border: 2px solid $bleu-nuit; background: #F8F8F4; }
+  &.correcte { border: 2px solid $sarcelle; background: $vert-pale; }
+  &.fausse { border: 2px solid $rouge; background: $rouge-pale; }
+}
+fieldset:disabled .option { cursor: default; }
+
+.verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  &.ok { color: $sarcelle; }
+  &.ko { color: $rouge; }
+}
+
+.explication {
+  margin-top: $espace-4;
+  padding: $espace-3 $espace-4;
+  border-radius: $rayon-bouton;
+  background: $peche;
+  color: #5C3209;
+  font-size: 0.95rem;
+  &.reussie { background: $vert-pale; color: #0B5C53; }
+}

@@ -1,0 +1,308 @@
+// =====================================================================
+// CertiPath — styles globaux et design tokens
+// =====================================================================
+@use 'styles/tokens' as *;
+
+// Les variables sont aussi exposées en propriétés CSS pour les templates.
+:root {
+  --bleu-nuit: #{$bleu-nuit};
+  --turquoise: #{$turquoise};
+  --orange: #{$orange};
+  --sarcelle: #{$sarcelle};
+  --creme: #{$creme};
+  --ardoise: #{$ardoise};
+  --bleu-ciel: #{$bleu-ciel};
+  --peche: #{$peche};
+  --gris-bordure: #{$gris-bordure};
+  --rayon-carte: #{$rayon-carte};
+  --rayon-bouton: #{$rayon-bouton};
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: $creme;
+  color: $ardoise;
+  font-family: $police-texte;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: $police-titres;
+  color: $bleu-nuit;
+  line-height: 1.15;
+  margin: 0 0 $espace-3;
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 700; }
+h3 { font-size: 1.25rem; font-weight: 600; }
+
+p { margin: 0 0 $espace-3; }
+
+a {
+  color: $sarcelle;
+  font-weight: 500;
+  text-decoration: none;
+  &:hover { text-decoration: underline; }
+  @include focus-visible;
+}
+
+img { max-width: 100%; display: block; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+// --- Mise en page ---------------------------------------------------
+.conteneur {
+  width: 100%;
+  max-width: $largeur-max;
+  margin: 0 auto;
+  padding: 0 $espace-5;
+  @include mobile { padding: 0 $espace-4; }
+}
+
+.page {
+  padding: $espace-7 0 $espace-8;
+  min-height: calc(100vh - #{$hauteur-entete} - 200px);
+}
+
+.entete-page {
+  margin-bottom: $espace-6;
+  .surtitre { margin-bottom: $espace-2; }
+  p { max-width: 720px; }
+}
+
+.surtitre {
+  display: block;
+  font-family: $police-titres;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: $sarcelle;
+}
+
+.fil-ariane {
+  font-size: 0.875rem;
+  color: $gris-texte;
+  margin-bottom: $espace-3;
+  a { color: $gris-texte; font-weight: 400; }
+  span[aria-hidden] { margin: 0 6px; }
+}
+
+.texte-attenue { color: $gris-texte; }
+.texte-petit { font-size: 0.875rem; }
+
+.grille {
+  display: grid;
+  gap: $espace-5;
+  &.g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  &.g-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  &.g-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @include tablette-et-moins {
+    &.g-3, &.g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @include mobile {
+    &.g-2, &.g-3, &.g-4 { grid-template-columns: 1fr; }
+  }
+}
+
+// --- Cartes ---------------------------------------------------------
+.carte {
+  background: $blanc-casse;
+  border: 1px solid $gris-bordure;
+  border-radius: $rayon-carte;
+  padding: $espace-5;
+  box-shadow: $ombre-carte;
+  &.sombre {
+    background: $bleu-nuit;
+    border-color: $bleu-nuit;
+    color: $texte-clair;
+    h2, h3 { color: $creme; }
+  }
+}
+
+// --- Boutons --------------------------------------------------------
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $espace-2;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: $rayon-bouton;
+  border: 1.5px solid transparent;
+  font-family: $police-titres;
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+  @include focus-visible;
+  &:hover { text-decoration: none; transform: translateY(-1px); }
+  &:active { transform: none; }
+  &:disabled, &[aria-disabled='true'] {
+    background: $gris-bordure; color: $gris-texte; border-color: $gris-bordure;
+    cursor: not-allowed; transform: none; box-shadow: none;
+  }
+  &.btn-principal { background: $orange; color: $bleu-nuit; &:hover { box-shadow: 0 6px 16px rgba(242, 153, 74, 0.35); } }
+  &.btn-secondaire { background: $bleu-nuit; color: $creme; }
+  &.btn-contour { background: $blanc-casse; color: $sarcelle; border-color: $sarcelle; }
+  &.btn-contour-clair { background: transparent; color: $turquoise; border-color: $turquoise; }
+  &.btn-fantome { background: transparent; color: $ardoise; &:hover { background: $gris-fond; } }
+  &.btn-danger { background: $blanc-casse; color: $rouge; border-color: $rouge; }
+  &.btn-petit { min-height: 36px; padding: 6px 14px; font-size: 0.875rem; }
+  &.btn-bloc { width: 100%; }
+}
+
+// --- Pastilles ------------------------------------------------------
+.pastille {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: $rayon-pastille;
+  font-size: 0.8rem;
+  font-weight: 500;
+  background: $gris-fond;
+  color: $ardoise;
+  white-space: nowrap;
+  &.p-domaine, &.p-reussie { background: $vert-pale; color: $sarcelle; }
+  &.p-cours, &.p-alerte { background: $peche; color: $peche-texte; }
+  &.p-sombre { background: $bleu-nuit; color: $creme; }
+  &.p-contour { background: $blanc-casse; border: 1px solid $gris-bordure; }
+}
+
+// --- Formulaires ----------------------------------------------------
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: $espace-4;
+  label { font-weight: 500; color: $bleu-nuit; font-size: 0.95rem; }
+  .aide { font-size: 0.85rem; color: $gris-texte; }
+  .erreur { font-size: 0.85rem; color: $rouge; }
+}
+
+.saisie {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1.5px solid $gris-bordure;
+  border-radius: $rayon-bouton;
+  background: $blanc-casse;
+  color: $bleu-nuit;
+  transition: border-color 0.12s ease;
+  &:focus { outline: none; border-color: $sarcelle; box-shadow: 0 0 0 3px rgba(14, 124, 112, 0.15); }
+  &.ng-invalid.ng-touched { border-color: $rouge; }
+}
+textarea.saisie { min-height: 110px; resize: vertical; }
+
+.case {
+  display: flex;
+  align-items: center;
+  gap: $espace-2;
+  cursor: pointer;
+  font-size: 0.95rem;
+  input { width: 18px; height: 18px; accent-color: $sarcelle; }
+}
+
+// --- Messages -------------------------------------------------------
+.alerte {
+  display: flex;
+  gap: $espace-3;
+  align-items: flex-start;
+  padding: $espace-3 $espace-4;
+  border-radius: $rayon-bouton;
+  font-size: 0.95rem;
+  margin-bottom: $espace-4;
+  &.a-erreur { background: $rouge-pale; color: $rouge; }
+  &.a-info { background: $vert-pale; color: #0B5C53; }
+  &.a-attention { background: $peche; color: #5C3209; }
+}
+
+.etat-vide {
+  text-align: center;
+  padding: $espace-7 $espace-5;
+  color: $gris-texte;
+  h3 { margin-bottom: $espace-2; }
+}
+
+.chargement {
+  display: flex;
+  justify-content: center;
+  padding: $espace-7;
+  &::after {
+    content: '';
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 4px solid $gris-bordure;
+    border-top-color: $sarcelle;
+    animation: rotation 0.8s linear infinite;
+  }
+}
+@keyframes rotation { to { transform: rotate(360deg); } }
+
+// --- Onglets --------------------------------------------------------
+.onglets {
+  display: flex;
+  gap: $espace-1;
+  border-bottom: 1px solid $gris-bordure;
+  margin-bottom: $espace-5;
+  overflow-x: auto;
+  button {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: $espace-3 $espace-4;
+    font-family: $police-titres;
+    font-weight: 600;
+    color: $gris-texte;
+    cursor: pointer;
+    white-space: nowrap;
+    @include focus-visible;
+    &[aria-selected='true'] { color: $bleu-nuit; border-bottom-color: $orange; }
+  }
+}
+
+// --- Tableaux (back-office) -----------------------------------------
+.tableau {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: $blanc-casse;
+  th {
+    text-align: left;
+    background: $bleu-nuit;
+    color: $creme;
+    font-family: $police-titres;
+    font-weight: 600;
+    padding: 10px 12px;
+  }
+  td { padding: 10px 12px; border-bottom: 1px solid $gris-bordure; vertical-align: top; }
+  tr:nth-child(even) td { background: #FAFAF7; }
+}
+.tableau-defilant { overflow-x: auto; border-radius: $rayon-carte; border: 1px solid $gris-bordure; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

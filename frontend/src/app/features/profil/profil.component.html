@@ -1,0 +1,206 @@
+<div class="conteneur page">
+  <nav class="fil-ariane" aria-label="Fil d’Ariane">
+    <a routerLink="/tableau-de-bord">Tableau de bord</a><span aria-hidden="true">›</span>
+    <span aria-current="page">Profil et paramètres</span>
+  </nav>
+
+  @if (auth.utilisateur(); as u) {
+    <header class="entete">
+      <span class="avatar" aria-hidden="true">{{ auth.initiales() }}</span>
+      <div>
+        <h1>{{ u.nom }}</h1>
+        <p class="texte-attenue">
+          {{ libellesRole[u.role] }} · membre depuis le {{ u.dateCreation | date: 'd MMMM y' : '' : 'fr' }}
+        </p>
+      </div>
+    </header>
+
+    <div class="disposition">
+      <nav class="menu" aria-label="Sections du profil">
+        @for (s of sections; track s.cle) {
+          <button
+            type="button"
+            [class.actif]="section() === s.cle"
+            [attr.aria-current]="section() === s.cle ? 'page' : null"
+            (click)="section.set(s.cle)"
+          >
+            <cp-icone [nom]="s.icone" [taille]="18" /> {{ s.libelle }}
+          </button>
+        }
+      </nav>
+
+      <div class="contenu">
+        @switch (section()) {
+          @case ('informations') {
+            <section class="carte" aria-labelledby="t-infos">
+              <h2 id="t-infos">Mes informations</h2>
+              <form [formGroup]="formProfil" (ngSubmit)="enregistrerProfil()" novalidate>
+                <div class="champ">
+                  <label for="p-nom">Nom complet</label>
+                  <input id="p-nom" class="saisie" formControlName="nom" autocomplete="name" />
+                  @if (formProfil.controls.nom.touched && formProfil.controls.nom.invalid) {
+                    <span class="erreur">Au moins 2 caractères.</span>
+                  }
+                </div>
+                <div class="champ">
+                  <label for="p-email">Adresse e-mail</label>
+                  <input id="p-email" class="saisie" [value]="u.email" disabled aria-describedby="aide-email" />
+                  <span id="aide-email" class="aide"
+                    >L’adresse e-mail sert d’identifiant et ne peut pas être modifiée.</span
+                  >
+                </div>
+                <div class="champ">
+                  <label for="p-ecole">École ou entreprise</label>
+                  <input
+                    id="p-ecole"
+                    class="saisie"
+                    formControlName="ecole"
+                    placeholder="SUP’COM, ENIT, INSAT…"
+                    autocomplete="organization"
+                  />
+                </div>
+                <button type="submit" class="btn btn-secondaire" [disabled]="envoiProfil() || formProfil.pristine">
+                  {{ envoiProfil() ? 'Enregistrement…' : 'Enregistrer les modifications' }}
+                </button>
+              </form>
+            </section>
+          }
+
+          @case ('securite') {
+            <section class="carte" aria-labelledby="t-mdp">
+              <h2 id="t-mdp">Changer de mot de passe</h2>
+              <form [formGroup]="formMdp" (ngSubmit)="changerMotDePasse()" novalidate>
+                @if (erreurMdp()) {
+                  <p class="alerte a-erreur" role="alert">{{ erreurMdp() }}</p>
+                }
+                <div class="champ">
+                  <label for="m-actuel">Mot de passe actuel</label>
+                  <input
+                    id="m-actuel"
+                    class="saisie"
+                    type="password"
+                    formControlName="actuel"
+                    autocomplete="current-password"
+                  />
+                </div>
+                <div class="champ">
+                  <label for="m-nouveau">Nouveau mot de passe</label>
+                  <input
+                    id="m-nouveau"
+                    class="saisie"
+                    type="password"
+                    formControlName="nouveau"
+                    autocomplete="new-password"
+                    aria-describedby="aide-mdp"
+                  />
+                  <span id="aide-mdp" class="aide">8 caractères minimum, avec au moins une lettre et un chiffre.</span>
+                  @if (formMdp.controls.nouveau.touched && formMdp.controls.nouveau.invalid) {
+                    <span class="erreur">Le mot de passe ne respecte pas les règles.</span>
+                  }
+                </div>
+                <div class="champ">
+                  <label for="m-confirmation">Confirmer le nouveau mot de passe</label>
+                  <input
+                    id="m-confirmation"
+                    class="saisie"
+                    type="password"
+                    formControlName="confirmation"
+                    autocomplete="new-password"
+                  />
+                  @if (formMdp.controls.confirmation.touched && formMdp.hasError('differents')) {
+                    <span class="erreur">Les deux mots de passe ne correspondent pas.</span>
+                  }
+                </div>
+                <button type="submit" class="btn btn-secondaire" [disabled]="envoiMdp()">
+                  {{ envoiMdp() ? 'Modification…' : 'Modifier le mot de passe' }}
+                </button>
+              </form>
+            </section>
+
+            <section class="carte danger" aria-labelledby="t-suppr">
+              <h2 id="t-suppr">Supprimer mon compte</h2>
+              <p>Vos parcours, examens blancs, badges et avis seront définitivement effacés.</p>
+              @if (!confirmationSuppression()) {
+                <button type="button" class="btn btn-danger" (click)="confirmationSuppression.set(true)">
+                  Supprimer mon compte
+                </button>
+              } @else {
+                <form [formGroup]="formSuppression" (ngSubmit)="supprimerCompte()" novalidate>
+                  @if (erreurSuppression()) {
+                    <p class="alerte a-erreur" role="alert">{{ erreurSuppression() }}</p>
+                  }
+                  <div class="champ">
+                    <label for="s-mdp">Confirmez avec votre mot de passe</label>
+                    <input
+                      id="s-mdp"
+                      class="saisie"
+                      type="password"
+                      formControlName="motDePasse"
+                      autocomplete="current-password"
+                    />
+                  </div>
+                  <div class="actions">
+                    <button type="submit" class="btn btn-danger" [disabled]="envoiSuppression()">
+                      Supprimer définitivement
+                    </button>
+                    <button type="button" class="btn btn-fantome" (click)="confirmationSuppression.set(false)">
+                      Annuler
+                    </button>
+                  </div>
+                </form>
+              }
+            </section>
+          }
+
+          @case ('badges') {
+            <section class="carte" aria-labelledby="t-badges">
+              <h2 id="t-badges">
+                Mes badges
+                @if (badges()) {
+                  <span class="compteur">{{ nbBadgesObtenus() }} / {{ badges()!.length }}</span>
+                }
+              </h2>
+              @if (badges(); as liste) {
+                <div class="badges">
+                  @for (b of liste; track b.id) {
+                    <cp-carte-badge [badge]="b" />
+                  }
+                </div>
+              } @else {
+                <cp-squelette type="ligne" [nombre]="3" />
+              }
+            </section>
+          }
+
+          @case ('parcours') {
+            <section class="carte" aria-labelledby="t-parcours">
+              <h2 id="t-parcours">Mes parcours</h2>
+              @if (parcours(); as liste) {
+                @for (p of liste; track p.id) {
+                  <a class="ligne" [routerLink]="['/parcours', p.id]">
+                    <span>
+                      <strong>Parcours {{ libellesDomaine[p.domaine] }}</strong>
+                      <small
+                        >Créé le {{ p.dateCreation | date: 'd MMM y' : '' : 'fr' }} · {{ p.nbReussies }}/{{
+                          p.nbEtapes
+                        }}
+                        certifications validées</small
+                      >
+                    </span>
+                    <cp-icone nom="chevron-droite" [taille]="18" />
+                  </a>
+                } @empty {
+                  <cp-etat-vide icone="map" titre="Aucun parcours enregistré">
+                    <a routerLink="/parcours/nouveau" class="btn btn-principal">Générer mon parcours</a>
+                  </cp-etat-vide>
+                }
+              } @else {
+                <cp-squelette type="ligne" [nombre]="3" />
+              }
+            </section>
+          }
+        }
+      </div>
+    </div>
+  }
+</div>

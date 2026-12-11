@@ -1,0 +1,66 @@
+@use 'styles/tokens' as *;
+
+.page-auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100vh - #{$hauteur-entete});
+  @include tablette-et-moins { grid-template-columns: 1fr; }
+}
+
+.panneau-visuel {
+  background: $bleu-nuit;
+  color: $texte-clair;
+  padding: $espace-8 $espace-7;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: $espace-4;
+  h2 { color: $creme; font-size: 2rem; max-width: 440px; }
+  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: $espace-3; }
+  li { display: flex; gap: $espace-3; align-items: center; cp-icone { color: $turquoise; } }
+  @include tablette-et-moins { display: none; }
+}
+
+.formulaire {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $espace-7 $espace-5;
+  form { width: 100%; max-width: 420px; }
+  h1 { font-size: 2rem; }
+  .sous-titre { color: $gris-texte; margin-bottom: $espace-5; }
+}
+
+.mdp { position: relative; .saisie { padding-right: 90px; } }
+.afficher {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: $sarcelle;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 6px 10px;
+  @include focus-visible;
+}
+
+.roles { display: grid; grid-template-columns: 1fr 1fr; gap: $espace-2; }
+.role {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: $espace-2;
+  min-height: 44px;
+  border: 1.5px solid $gris-bordure;
+  border-radius: $rayon-bouton;
+  cursor: pointer;
+  font-weight: 500;
+  background: $blanc-casse;
+  &.choisi { border: 2px solid $bleu-nuit; background: #FBFBF8; }
+  &:focus-within { box-shadow: 0 0 0 3px rgba(242, 153, 74, 0.45); }
+}
+
+.bascule { margin-top: $espace-5; text-align: center; color: $gris-texte; }
+.demo { margin-top: $espace-4; font-size: 0.85rem; color: $gris-texte; text-align: center; }

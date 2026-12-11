@@ -1,0 +1,51 @@
+@use 'styles/tokens' as *;
+
+:host { display: block; }
+
+.panneau { position: sticky; top: calc(#{$hauteur-entete} + #{$espace-4}); padding: $espace-5; }
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  h2 { font-size: 1.15rem; margin: 0; }
+}
+
+.lien {
+  background: none;
+  border: none;
+  color: $sarcelle;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  @include focus-visible;
+}
+
+fieldset {
+  border: none;
+  padding: 0;
+  margin: $espace-5 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: $espace-2;
+}
+legend {
+  font-family: $police-titres;
+  font-weight: 600;
+  color: $bleu-nuit;
+  margin-bottom: $espace-2;
+  padding: 0;
+}
+
+.liste-editeurs { display: flex; flex-direction: column; gap: $espace-2; max-height: 260px; overflow-y: auto; }
+.compte { margin-left: auto; font-size: 0.8rem; color: $gris-texte; }
+
+.curseur { width: 100%; accent-color: $sarcelle; }
+.valeur-budget { font-size: 0.9rem; margin: 0; }
+
+.bouton-mobile { display: none; margin-bottom: $espace-4; }
+
+@include tablette-et-moins {
+  .bouton-mobile { display: inline-flex; }
+  .panneau { display: none; position: static; margin-bottom: $espace-5; &.ouvert { display: block; } }
+}

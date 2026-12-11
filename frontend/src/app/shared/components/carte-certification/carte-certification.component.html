@@ -1,0 +1,22 @@
+<a class="carte-certif" [routerLink]="lien()">
+  <div class="haut">
+    <span class="pastille p-domaine">{{ domaine() }}</span>
+    <span class="editeur">{{ certification().editeur.nom }}</span>
+  </div>
+  <h3>{{ certification().nom }}</h3>
+  <p class="meta">{{ niveau() }} · {{ validite() }} · {{ certification().code }}</p>
+  <div class="bas">
+    @if (certification().coutTND === 0) {
+      <span class="prix gratuit">Examen gratuit</span>
+    } @else {
+      <span class="prix">≈ {{ certification().coutTND | number: '1.0-0' : 'fr' }} TND</span>
+    }
+    @if (destination() === 'examen') {
+      <span class="info"><cp-icone nom="jouer" [taille]="16" /> {{ certification().nbQuestions }} questions</span>
+    } @else if (certification().noteMoyenne !== null) {
+      <span class="info" [attr.aria-label]="'Difficulté ressentie ' + certification().noteMoyenne + ' sur 5'">
+        Difficulté {{ certification().noteMoyenne }}/5
+      </span>
+    }
+  </div>
+</a>

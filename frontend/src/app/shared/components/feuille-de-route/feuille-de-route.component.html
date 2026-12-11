@@ -1,0 +1,84 @@
+<ol class="frise" [style.--avancement]="avancement() / 100" [style.--colonnes]="etapes().length">
+  @for (etape of etapes(); track etape.certificationId) {
+    <li class="etape" [class]="'statut-' + etape.statut">
+      <span class="noeud" aria-hidden="true">
+        @if (etape.statut === 'REUSSIE') {
+          <cp-icone nom="check" [taille]="16" [epaisseur]="3" />
+        } @else {
+          {{ etape.ordre }}
+        }
+      </span>
+
+      <article class="carte-etape">
+        <span
+          class="pastille"
+          [class.p-reussie]="etape.statut === 'REUSSIE'"
+          [class.p-cours]="etape.statut === 'EN_PREPARATION'"
+        >
+          {{ libellesStatut[etape.statut] }}
+        </span>
+        <h3>
+          <a [routerLink]="['/certifications', etape.certificationId]">{{ etape.nom }}</a>
+        </h3>
+        <p class="meta">
+          {{ libellesNiveau[etape.niveau] }} · {{ formatDuree(etape.dureeMois) }}<br />
+          @if (etape.coutTND === 0) {
+            Examen gratuit
+          } @else {
+            ≈ {{ etape.coutTND | number: '1.0-0' : 'fr' }} TND
+          }
+        </p>
+
+        @if (etape.statut === 'EN_PREPARATION' && etape.scorePreparation !== null) {
+          <div
+            class="barre"
+            role="progressbar"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            [attr.aria-valuenow]="etape.scorePreparation"
+            aria-label="Score de préparation"
+          >
+            <span [style.width.%]="etape.scorePreparation"></span>
+          </div>
+          <p class="pret">
+            Prêt à <strong>{{ etape.scorePreparation }} %</strong>
+          </p>
+        }
+
+        @if (interactif() && etape.id !== null) {
+          <div class="actions">
+            @if (etape.statut !== 'REUSSIE') {
+              @if (etape.nbQuestions) {
+                <a
+                  class="btn btn-petit"
+                  [class.btn-principal]="etape.statut === 'EN_PREPARATION'"
+                  [class.btn-contour]="etape.statut !== 'EN_PREPARATION'"
+                  [routerLink]="['/examens', etape.certificationId]"
+                >
+                  Examen blanc
+                </a>
+              }
+              <button
+                type="button"
+                class="btn btn-fantome btn-petit"
+                [disabled]="etapeOccupee() === etape.id"
+                (click)="marquerReussie.emit(etape)"
+              >
+                J’ai réussi
+              </button>
+            } @else {
+              <button
+                type="button"
+                class="btn btn-fantome btn-petit"
+                [disabled]="etapeOccupee() === etape.id"
+                (click)="annulerReussite.emit(etape)"
+              >
+                Annuler
+              </button>
+            }
+          </div>
+        }
+      </article>
+    </li>
+  }
+</ol>

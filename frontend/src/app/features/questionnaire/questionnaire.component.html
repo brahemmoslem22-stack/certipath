@@ -1,0 +1,203 @@
+<div class="conteneur page">
+  @if (!apercu()) {
+    <div class="assistant">
+      <header class="entete-page centre">
+        <span class="surtitre">Générateur de parcours</span>
+        <h1>Construisons votre parcours</h1>
+        <p class="texte-attenue">Quatre questions, et CertiPath ordonne les certifications selon leurs prérequis.</p>
+      </header>
+
+      <ol class="progression" aria-label="Étapes du questionnaire">
+        @for (nom of etapes; track nom; let i = $index) {
+          <li
+            [class.faite]="i < etape()"
+            [class.active]="i === etape()"
+            [attr.aria-current]="i === etape() ? 'step' : null"
+          >
+            <span class="rond">
+              @if (i < etape()) {
+                <cp-icone nom="check" [taille]="14" [epaisseur]="3" />
+              } @else {
+                {{ i + 1 }}
+              }
+            </span>
+            <span class="nom">{{ nom }}</span>
+          </li>
+        }
+      </ol>
+
+      <section class="question" aria-live="polite">
+        <p class="numero">Question {{ etape() + 1 }} sur {{ etapes.length }}</p>
+
+        @switch (etape()) {
+          @case (0) {
+            <h2>Quel est votre niveau actuel ?</h2>
+            <div class="choix g-3" role="radiogroup" aria-label="Niveau">
+              @for (c of niveaux; track c.valeur) {
+                <button
+                  type="button"
+                  role="radio"
+                  class="option"
+                  [attr.aria-checked]="reponses().niveau === c.valeur"
+                  (click)="choisir('niveau', c.valeur)"
+                >
+                  <span class="icone"><cp-icone [nom]="c.icone!" [taille]="22" /></span>
+                  <strong>{{ c.titre }}</strong
+                  ><span>{{ c.detail }}</span>
+                </button>
+              }
+            </div>
+          }
+          @case (1) {
+            <h2>Quel domaine vous attire ?</h2>
+            <div class="choix g-3" role="radiogroup" aria-label="Domaine">
+              @for (c of domaines; track c.valeur) {
+                <button
+                  type="button"
+                  role="radio"
+                  class="option"
+                  [attr.aria-checked]="reponses().domaine === c.valeur"
+                  (click)="choisir('domaine', c.valeur)"
+                >
+                  <strong>{{ c.titre }}</strong
+                  ><span>{{ c.detail }}</span>
+                </button>
+              }
+            </div>
+          }
+          @case (2) {
+            <h2>Quel budget total pour les examens ?</h2>
+            <div class="choix g-4" role="radiogroup" aria-label="Budget">
+              @for (c of budgets; track c.valeur) {
+                <button
+                  type="button"
+                  role="radio"
+                  class="option"
+                  [attr.aria-checked]="reponses().budgetMaxTND === c.valeur && !budgetPersonnalise"
+                  (click)="choisir('budgetMaxTND', c.valeur)"
+                >
+                  <strong>{{ c.titre }}</strong
+                  ><span>{{ c.detail }}</span>
+                </button>
+              }
+            </div>
+            <div class="champ budget-libre">
+              <label for="budget">Ou saisissez un montant (TND)</label>
+              <input
+                id="budget"
+                class="saisie"
+                type="number"
+                min="0"
+                step="50"
+                inputmode="numeric"
+                placeholder="ex. 1500"
+                [value]="budgetPersonnalise"
+                (input)="saisirBudget($event)"
+              />
+            </div>
+          }
+          @case (3) {
+            <h2>Combien d’heures par semaine pouvez-vous réviser ?</h2>
+            <div class="choix g-4" role="radiogroup" aria-label="Temps disponible">
+              @for (c of temps; track c.valeur) {
+                <button
+                  type="button"
+                  role="radio"
+                  class="option"
+                  [attr.aria-checked]="reponses().heuresSemaine === c.valeur"
+                  (click)="choisir('heuresSemaine', c.valeur)"
+                >
+                  <strong>{{ c.titre }}</strong
+                  ><span>{{ c.detail }}</span>
+                </button>
+              }
+            </div>
+          }
+        }
+
+        @if (erreur()) {
+          <p class="alerte a-erreur" role="alert">{{ erreur() }}</p>
+        }
+
+        <div class="navigation">
+          <button type="button" class="btn btn-fantome" (click)="precedent()" [disabled]="etape() === 0">
+            <cp-icone nom="chevron-gauche" [taille]="18" /> Précédent
+          </button>
+          <button
+            type="button"
+            class="btn"
+            [class.btn-principal]="etape() === etapes.length - 1"
+            [class.btn-secondaire]="etape() < etapes.length - 1"
+            [disabled]="!peutContinuer() || envoi()"
+            (click)="suivant()"
+          >
+            @if (envoi()) {
+              Génération…
+            } @else if (etape() === etapes.length - 1) {
+              Générer mon parcours
+            } @else {
+              Suivant <cp-icone nom="chevron-droite" [taille]="18" />
+            }
+          </button>
+        </div>
+      </section>
+    </div>
+  } @else {
+    @let a = apercu()!;
+    <header class="entete-page">
+      <span class="surtitre">Aperçu de votre parcours</span>
+      <h1>Parcours {{ libellesDomaine[a.reponses.domaine] }}</h1>
+      <div class="resume">
+        <span class="pastille p-contour"
+          ><strong>{{ a.etapes.length }}</strong
+          >&nbsp;certification{{ a.etapes.length > 1 ? 's' : '' }}</span
+        >
+        <span class="pastille p-contour"
+          >≈ <strong>&nbsp;{{ formatMois(a.dureeTotaleMois) }} mois</strong></span
+        >
+        <span class="pastille p-contour"
+          ><strong>{{ a.reponses.heuresSemaine }} h</strong>&nbsp;par semaine</span
+        >
+        <span class="pastille p-alerte"
+          >Coût total ≈ <strong>&nbsp;{{ a.coutTotalTND | number: '1.0-0' : 'fr' }} TND</strong></span
+        >
+      </div>
+    </header>
+
+    <cp-feuille-de-route [etapes]="etapesApercu()" />
+    <p class="texte-attenue texte-petit note-ordre">
+      Ordre calculé automatiquement à partir des prérequis de chaque certification. Coûts indicatifs.
+    </p>
+
+    @if (a.exclues.length > 0) {
+      <div class="alerte a-attention">
+        <cp-icone nom="alerte" [taille]="20" />
+        <div>
+          <strong>Hors budget pour l’instant :</strong>
+          @for (x of a.exclues; track x.certificationId; let dernier = $last) {
+            {{ x.nom }}{{ x.raison === 'PREREQUIS_EXCLU' ? ' (dépend d’une certification hors budget)' : ''
+            }}{{ dernier ? '.' : ', ' }}
+          }
+        </div>
+      </div>
+    }
+
+    <div class="carte sombre enregistrer">
+      <div>
+        <h2>Enregistrez ce parcours</h2>
+        <p>Suivez votre progression, passez des examens blancs et gagnez des badges.</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-principal" (click)="enregistrerApresConnexion('inscription')">
+          Créer un compte gratuit
+        </button>
+        <button type="button" class="btn btn-contour-clair" (click)="enregistrerApresConnexion('connexion')">
+          J’ai déjà un compte
+        </button>
+      </div>
+    </div>
+    <button type="button" class="btn btn-fantome" (click)="recommencer()">
+      <cp-icone nom="chevron-gauche" [taille]="18" /> Modifier mes réponses
+    </button>
+  }
+</div>
