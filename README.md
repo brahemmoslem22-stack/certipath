@@ -36,7 +36,6 @@ Le détail des mesures et des corrections est dans [`docs/RAPPORT_OPTIMISATION.m
 8. [Collaboration et Git](#8-collaboration-et-git)
 9. [Dépendances](#9-dépendances)
 10. [Objectif 4 : finalisation et optimisation](#10-objectif-4--finalisation-et-optimisation)
-11. [Répartition des rôles](#11-répartition-des-rôles)
 
 ---
 
@@ -442,14 +441,3 @@ Toutes les mesures et corrections sont détaillées dans [`docs/RAPPORT_OPTIMISA
 - **ESLint** sur les deux projets, dont les règles d’accessibilité des templates Angular : **0 erreur**.
 - **Prettier** : code formaté de façon homogène.
 - 26 tests unitaires, TypeScript strict.
-
----
-
-## 11. Répartition des rôles
-
-> À compléter par l’équipe avant le rendu.
-
-| Membre | Rôle principal | Contributions |
-|---|---|---|
-| Brahem Moslem | [à compléter] | [à compléter] |
-| Hajjem Ghada | [à compléter] | [à compléter] |
